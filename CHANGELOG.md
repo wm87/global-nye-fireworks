@@ -4,9 +4,15 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unveröffentlicht]
 
+## [1.1.0] – 2026-12-31
+
 ### Neu
 
 - Fünf weitere Städte mit eigener Skyline: Shanghai, Moskau, Istanbul, Rom und Los Angeles
+
+### Geändert
+
+- Die Zahl der Städte in der Kopfzeile kommt aus den Daten statt aus festem Text
 
 ## [1.0.0] – 2026-12-31
 
@@ -46,5 +52,6 @@ Erste Fassung als eigenständiges Projekt. Vorher bestand die Seite aus einer ei
 - Der Globus gab Geometrien, Materialien und Texturen nicht wieder frei
 - Fehlte Three.js, brach das gesamte Skript ab; jetzt erscheint ein Hinweis und die Städte funktionieren weiter
 
-[Unveröffentlicht]: https://github.com/wm87/global-nye-fireworks/compare/v1.0.0...HEAD
+[Unveröffentlicht]: https://github.com/wm87/global-nye-fireworks/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/wm87/global-nye-fireworks/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/wm87/global-nye-fireworks/releases/tag/v1.0.0
