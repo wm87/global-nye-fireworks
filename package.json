@@ -1,13 +1,13 @@
 {
-  "name": "silvester-feuerwerk",
+  "name": "global-nye-fireworks",
   "private": true,
   "version": "1.0.0",
   "description": "Silvester rund um den Globus: 24 Metropolen mit Live-Countdown, 3D-Zeitzonen-Globus und Feuerwerk über der Skyline jeder Stadt.",
   "license": "MIT",
-  "homepage": "https://wm87.github.io/silvester-feuerwerk/",
+  "homepage": "https://wm87.github.io/global-nye-fireworks/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wm87/silvester-feuerwerk.git"
+    "url": "git+https://github.com/wm87/global-nye-fireworks.git"
   },
   "type": "module",
   "engines": {

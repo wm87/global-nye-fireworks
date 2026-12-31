@@ -1,12 +1,12 @@
 # 🎆 Global NYE Fireworks – Weltweites Silvester-Feuerwerk
 
-[![CI & Deploy](https://github.com/wm87/silvester-feuerwerk/actions/workflows/ci.yml/badge.svg)](https://github.com/wm87/silvester-feuerwerk/actions/workflows/ci.yml)
+[![CI & Deploy](https://github.com/wm87/global-nye-fireworks/actions/workflows/ci.yml/badge.svg)](https://github.com/wm87/global-nye-fireworks/actions/workflows/ci.yml)
 [![Lizenz: MIT](https://img.shields.io/badge/Lizenz-MIT-amber.svg)](LICENSE)
 
 Silvester rund um den Globus: 24 Metropolen mit Live-Countdown in ihrer eigenen Zeitzone,
 ein interaktiver 3D-Zeitzonen-Globus und für jede Stadt eine eigene Skyline, hinter der das Feuerwerk aufsteigt.
 
-**Live:** <https://wm87.github.io/silvester-feuerwerk/>
+**Live:** <https://wm87.github.io/global-nye-fireworks/>
 
 ## Funktionen
 
