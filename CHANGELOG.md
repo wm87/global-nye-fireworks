@@ -4,15 +4,6 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unveröffentlicht]
 
-### Geändert
-
-- README mit Bildern, Architekturdiagrammen und einem Abschnitt zu den Grenzen
-- GitHub Actions auf aktuelle Hauptversionen angehoben
-
-### Neu
-
-- `CONTRIBUTING.md`, `SECURITY.md` und dieses Änderungsprotokoll
-
 ## [1.0.0] – 2026-12-31
 
 Erste Fassung als eigenständiges Projekt. Vorher bestand die Seite aus einer einzelnen HTML-Datei, die ihre Bibliotheken von CDNs lud.
@@ -31,6 +22,7 @@ Erste Fassung als eigenständiges Projekt. Vorher bestand die Seite aus einer ei
 - Unit-Tests für Zeitrechnung und Listenlogik
 - Pipeline mit ESLint, TypeScript, Tests und Build; Veröffentlichung auf GitHub Pages nach jedem Merge
 - Geschützter `main`-Branch und wöchentliche Aktualisierungsvorschläge durch Dependabot
+- README mit Bildern und Architekturdiagrammen, dazu `CONTRIBUTING.md` und `SECURITY.md`
 
 ### Geändert
 
@@ -50,5 +42,5 @@ Erste Fassung als eigenständiges Projekt. Vorher bestand die Seite aus einer ei
 - Der Globus gab Geometrien, Materialien und Texturen nicht wieder frei
 - Fehlte Three.js, brach das gesamte Skript ab; jetzt erscheint ein Hinweis und die Städte funktionieren weiter
 
-[Unveröffentlicht]: https://github.com/wm87/global-nye-fireworks/compare/74907de...HEAD
-[1.0.0]: https://github.com/wm87/global-nye-fireworks/tree/74907de
+[Unveröffentlicht]: https://github.com/wm87/global-nye-fireworks/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/wm87/global-nye-fireworks/releases/tag/v1.0.0
