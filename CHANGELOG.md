@@ -50,5 +50,5 @@ Erste Fassung als eigenständiges Projekt. Vorher bestand die Seite aus einer ei
 - Der Globus gab Geometrien, Materialien und Texturen nicht wieder frei
 - Fehlte Three.js, brach das gesamte Skript ab; jetzt erscheint ein Hinweis und die Städte funktionieren weiter
 
-[Unveröffentlicht]: https://github.com/wm87/global-nye-fireworks/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/wm87/global-nye-fireworks/releases/tag/v1.0.0
+[Unveröffentlicht]: https://github.com/wm87/global-nye-fireworks/compare/74907de...HEAD
+[1.0.0]: https://github.com/wm87/global-nye-fireworks/tree/74907de
