@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tooling:
+        dependency-type: development
+    ignore:
+      # Der Globus nutzt die API von three r128; ein Sprung braucht manuelle Anpassung.
+      - dependency-name: three
+      - dependency-name: '@types/three'
+      # typescript-eslint unterstützt TypeScript 7 noch nicht.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Die Klassen sind für Tailwind 3 geschrieben.
+      - dependency-name: tailwindcss
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
