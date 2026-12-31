@@ -282,6 +282,8 @@ Der Globus zeigt dagegen die Sonnenzeit: Die hervorgehobene Zone ist der 15°-St
 
 Die Tests decken die Zeitrechnung und die Listenlogik ab, also die Teile, bei denen ein Fehler falsche Uhrzeiten oder eine falsche Reihenfolge bedeutet. Zeichnen und Animation sind nicht automatisch getestet, siehe [Grenzen](#grenzen).
 
+Regeln für Beiträge stehen in [CONTRIBUTING.md](CONTRIBUTING.md), Änderungen im [CHANGELOG.md](CHANGELOG.md). Schwachstellen bitte wie in [SECURITY.md](SECURITY.md) beschrieben melden.
+
 ## Veröffentlichung
 
 ```mermaid
