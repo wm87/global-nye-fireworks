@@ -4,6 +4,10 @@ Das Format folgt [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), die V
 
 ## [Unveröffentlicht]
 
+### Neu
+
+- Fünf weitere Städte mit eigener Skyline: Shanghai, Moskau, Istanbul, Rom und Los Angeles
+
 ## [1.0.0] – 2026-12-31
 
 Erste Fassung als eigenständiges Projekt. Vorher bestand die Seite aus einer einzelnen HTML-Datei, die ihre Bibliotheken von CDNs lud.

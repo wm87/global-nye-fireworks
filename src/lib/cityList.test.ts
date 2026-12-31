@@ -9,9 +9,9 @@ const at = (iso: string) => {
 };
 
 describe('filterAndSortCities', () => {
-  it('enthält ohne Filter alle 24 Städte', () => {
+  it('enthält ohne Filter alle 29 Städte', () => {
     const list = filterAndSortCities(CITIES, at('2026-12-31T12:00:00Z'), { search: '', region: 'Alle', sort: 'eastwest' });
-    expect(list).toHaveLength(24);
+    expect(list).toHaveLength(29);
     expect(list[0].city.id).toBe('kiritimati');
     expect(list.at(-1)?.city.id).toBe('honolulu');
   });
@@ -19,7 +19,7 @@ describe('filterAndSortCities', () => {
   it('filtert nach Region und Suchtext (Groß-/Kleinschreibung egal)', () => {
     const statusOf = at('2026-12-31T12:00:00Z');
     const europe = filterAndSortCities(CITIES, statusOf, { search: '', region: 'Europa', sort: 'name' });
-    expect(europe.map(e => e.city.name)).toEqual(['Berlin', 'Cottbus', 'London', 'Paris', 'Reykjavík']);
+    expect(europe.map(e => e.city.name)).toEqual(['Berlin', 'Cottbus', 'Istanbul', 'London', 'Moskau', 'Paris', 'Reykjavík', 'Rom']);
     const search = filterAndSortCities(CITIES, statusOf, { search: '  deutsch ', region: 'Alle', sort: 'name' });
     expect(search.map(e => e.city.id)).toEqual(['berlin', 'cottbus']);
   });

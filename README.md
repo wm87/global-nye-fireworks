@@ -4,7 +4,7 @@
 
 # Global NYE Fireworks
 
-**Silvester rund um den Globus: 24 Metropolen, jede mit eigener Skyline, Live-Countdown und Feuerwerk.**
+**Silvester rund um den Globus: 29 Metropolen, jede mit eigener Skyline, Live-Countdown und Feuerwerk.**
 
 [![CI & Deploy](https://github.com/wm87/global-nye-fireworks/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/wm87/global-nye-fireworks/actions/workflows/ci.yml)
 [![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev/)
@@ -19,7 +19,7 @@
 
 </div>
 
-Die Seite zeigt, wo auf der Welt gerade das neue Jahr beginnt. Ein 3D-Globus hebt die Zeitzone hervor, in der es Mitternacht ist, und 24 Städte zählen in ihrer eigenen Ortszeit herunter. Ein Klick auf eine Stadt öffnet ihre Skyline bei Nacht, mit ihren Wahrzeichen, Spiegelung im Wasser und einem Feuerwerk, das dahinter aufsteigt. Die Jahreszahl passt sich von selbst an, die Seite funktioniert also jedes Jahr wieder.
+Die Seite zeigt, wo auf der Welt gerade das neue Jahr beginnt. Ein 3D-Globus hebt die Zeitzone hervor, in der es Mitternacht ist, und 29 Städte zählen in ihrer eigenen Ortszeit herunter. Ein Klick auf eine Stadt öffnet ihre Skyline bei Nacht, mit ihren Wahrzeichen, Spiegelung im Wasser und einem Feuerwerk, das dahinter aufsteigt. Die Jahreszahl passt sich von selbst an, die Seite funktioniert also jedes Jahr wieder.
 
 > [!NOTE]
 > Alle Skylines sind zur Laufzeit gezeichnet, nicht fotografiert: Es gibt keine Bilddateien der Städte, keine Audiodateien und keine Verbindung zu fremden Servern.
@@ -44,7 +44,7 @@ Wer die Stadtansicht einer Stadt geöffnet hat, wenn dort Mitternacht schlägt, 
 
 **Stadtansicht mit Skyline**
 
-Jede der 24 Städte hat eine eigene Szene mit ihren Wahrzeichen: Paris mit Eiffelturm, Arc de Triomphe, Invalidendom, Notre-Dame und Sacré-Cœur. Der Eiffelturm funkelt, sein Leuchtfeuer kreist, und Raketen starten auch von seinen Plattformen. Das Feuerwerk liegt auf einer eigenen Ebene hinter der Skyline, beleuchtet bei jeder Explosion die Fassaden und spiegelt sich im Wasser.
+Jede der 29 Städte hat eine eigene Szene mit ihren Wahrzeichen: Paris mit Eiffelturm, Arc de Triomphe, Invalidendom, Notre-Dame und Sacré-Cœur. Der Eiffelturm funkelt, sein Leuchtfeuer kreist, und Raketen starten auch von seinen Plattformen. Das Feuerwerk liegt auf einer eigenen Ebene hinter der Skyline, beleuchtet bei jeder Explosion die Fassaden und spiegelt sich im Wasser.
 
 [![Paris bei Nacht: Finale über dem goldenen Eiffelturm, gespiegelt in der Seine](docs/showcase/paris.jpg)](https://wm87.github.io/global-nye-fireworks/)
 
@@ -105,7 +105,7 @@ Jede Karte zeigt die Skyline ihrer Stadt als Vorschau, die Ortszeit und den Coun
 - **Bedienung:** Karten und Schaltflächen sind per Tastatur erreichbar; bei „Bewegung reduzieren“ entfallen die Zieranimationen der Oberfläche
 
 <details>
-<summary><b>Alle 24 Städte und ihre Wahrzeichen</b></summary>
+<summary><b>Alle 29 Städte und ihre Wahrzeichen</b></summary>
 
 | Stadt          | Gezeichnet                                                                            |
 | -------------- | ------------------------------------------------------------------------------------- |
@@ -114,14 +114,18 @@ Jede Karte zeigt die Skyline ihrer Stadt als Vorschau, die Ortszeit und den Coun
 | Sydney         | Harbour Bridge, Opernhaus, Sydney Tower                                               |
 | Tokio          | Tokyo Tower, Skytree, Fuji                                                            |
 | Seoul          | N Seoul Tower auf dem Namsan, Lotte World Tower, Brücke über den Han                  |
+| Shanghai       | Oriental Pearl Tower, Shanghai Tower, World Financial Center, Jin Mao Tower           |
 | Singapur       | Marina Bay Sands, Singapore Flyer, Supertrees                                         |
 | Bangkok        | Wat Arun, MahaNakhon, Tempeldächer und Chedi                                          |
 | Mumbai         | Gateway of India, Taj-Mahal-Palace-Hotel, Bandra-Worli Sea Link                       |
 | Dubai          | Burj Khalifa, Burj Al Arab, Dubai Frame, Riesenrad                                    |
+| Moskau         | Basilius-Kathedrale, Spasski-Turm und Kremlmauer, Glockenturm Iwan der Große          |
+| Istanbul       | Hagia Sophia, Blaue Moschee, Galataturm, Bosporus-Brücke                              |
 | Kairo          | Pyramiden von Gizeh, Cairo Tower, Moschee mit Minaretten, Feluken auf dem Nil         |
 | Kapstadt       | Tafelberg mit Wolkendecke, Lion's Head, Seilbahn, Stadion, Riesenrad                  |
 | Cottbus        | Oberkirche, Spremberger Turm, Staatstheater, Branitzer Pyramide, Flutlicht, Kühltürme |
 | Berlin         | Fernsehturm, Brandenburger Tor, Reichstag, Berliner Dom, Siegessäule                  |
+| Rom            | Kolosseum, Petersdom, Engelsburg, Vittoriano, Pinien                                  |
 | Paris          | Eiffelturm, Arc de Triomphe, Invalidendom, Notre-Dame, Sacré-Cœur                     |
 | London         | Palace of Westminster mit Big Ben, London Eye, The Shard, Gherkin, Tower Bridge       |
 | Reykjavík      | Hallgrímskirkja, Harpa, Esja, Polarlicht                                              |
@@ -131,6 +135,7 @@ Jede Karte zeigt die Skyline ihrer Stadt als Vorschau, die Ortszeit und den Coun
 | Toronto        | CN Tower, Rogers Centre, Toronto Islands                                              |
 | Mexiko-Stadt   | Ángel de la Independencia, Torre Latinoamericana, Bellas Artes, Kathedrale, Vulkane   |
 | Las Vegas      | Strat, Luxor mit Lichtstrahl, Sphere, High Roller, Eiffelturm-Nachbau                 |
+| Los Angeles    | Hollywood-Schriftzug, Griffith Observatory, City Hall, Downtown, Palmen               |
 | San Francisco  | Golden Gate Bridge im Nebel, Transamerica Pyramid, Salesforce Tower, Alcatraz         |
 | Honolulu       | Diamond Head, Waikiki, Palmen, Feuerwerksflöße                                        |
 
@@ -168,7 +173,7 @@ flowchart LR
         G[globe.ts<br>Three.js]
         T[thumbs.ts<br>Vorschau-Cache]
         F[fireworks.ts<br>Partikel, Show]
-        S[skyline.ts<br>Szenen der 24 Städte]
+        S[skyline.ts<br>Szenen aller Städte]
     end
 
     subgraph Lib [Reine Logik, getestet]
@@ -219,7 +224,7 @@ src/
     CityCard.tsx        Karte einer Stadt
     SkylineThumb.tsx    Skyline-Vorschau auf der Karte
     FireworkOverlay.tsx Vollbild-Stadtansicht
-  data/cities.ts      die 24 Städte: Zeitzone, Koordinaten, Farbpalette
+  data/cities.ts      die 29 Städte: Zeitzone, Koordinaten, Farbpalette
   engine/
     skyline.ts          Zeichen-Werkzeugkasten, Wahrzeichen, Städte, Himmel, Wasser
     fireworks.ts        Show der Stadtansicht: Raketen, Partikel, Lichtschein
