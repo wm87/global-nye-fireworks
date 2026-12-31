@@ -876,10 +876,227 @@ const LM = {
         if (sail) S.poly([1, 58, 4, 8, 34, 8], 'rgba(230,222,200,0.2)');
         else { S.rect(-18, -6, 30, 1.2, '#02040a'); S.line(-8, 3, -8, -5, 0.7, '#02040a'); S.line(8, 3, 8, -5, 0.7, '#02040a'); }
         S.dot(20, 7.5, 1.1, '#ffb347', 0.95);
-    }); }
+    }); },
+    minaret(S: Kit, x: number, h: number, col: string) {
+        S.rect(x - 1.6, 0, 3.2, h * 0.86, col); S.rect(x - 3, h * 0.55, 6, 1.8, col); S.rect(x - 3, h * 0.74, 6, 1.8, col);
+        S.poly([x - 1.6, h * 0.86, x, h, x + 1.6, h * 0.86], col);
+    },
+    orientalPearl(S: Kit, x: number, h: number) { S.at(x, 0, h / 330, () => {
+        const ball = (y: number, rad: number) => {
+            const g = S.c.createRadialGradient(-rad * 0.3, y + rad * 0.3, rad * 0.1, 0, y, rad);
+            g.addColorStop(0, '#ffd6ec'); g.addColorStop(0.6, '#e04f9c'); g.addColorStop(1, '#5a1f4a');
+            S.circle(0, y, rad, g);
+        };
+        S.poly([-27, 0, -22, 0, -2, 94, -5, 94], '#3a2a4a'); S.poly([27, 0, 22, 0, 2, 94, 5, 94], '#3a2a4a');
+        S.rect(-3.5, 0, 7, 266, S.grad(0, 266, '#d8b4fe', '#5b3a7a'));
+        S.dot(0, 94, 32, '#f472b6', 0.2);
+        ball(94, 24); ball(234, 17); ball(274, 7);
+        S.lights(-23, 94, 23, 94, 10, '#fff1f8', 0.5, 0.8); S.lights(-16, 234, 16, 234, 7, '#fff1f8', 0.5, 0.8);
+        S.poly([-1.4, 281, 1.4, 281, 0.3, 330, -0.3, 330], '#e9d5ff');
+        S.beacon(0, 332); S.launch(0, 118); S.launch(0, 252);
+    }); },
+    shanghaiTower(S: Kit, x: number, h: number) { S.at(x, 0, h / 440, () => {
+        const c = S.c;
+        c.beginPath(); c.moveTo(-24, 0); c.bezierCurveTo(-26, 150, -14, 330, -7, 428); c.lineTo(-2, 440); c.lineTo(5, 424); c.bezierCurveTo(13, 330, 25, 150, 24, 0); c.closePath();
+        c.fillStyle = S.grad(0, 440, '#0c1430', '#5d78b5'); c.fill();
+        c.save(); c.clip();
+        for (let y = 10; y < 410; y += 9) if (S.r() < 0.55) S.rect(-24, y, 48, 1.6, '#ffe6b0', 0.08 + S.r() * 0.22);
+        c.strokeStyle = 'rgba(190,220,255,0.3)'; c.lineWidth = 0.7; c.beginPath();
+        for (let y = -60; y < 440; y += 46) { c.moveTo(-30, y); c.quadraticCurveTo(0, y + 30, 30, y + 90); }
+        c.stroke(); c.restore();
+        S.dot(-1, 430, 4, '#eaf2ff', 0.7); S.beacon(-2, 442); S.launch(0, 425);
+    }); },
+    swfc(S: Kit, x: number, h: number) { S.at(x, 0, h / 370, () => {
+        const c = S.c;
+        c.beginPath(); c.moveTo(-19, 0); c.lineTo(19, 0); c.lineTo(11, 370); c.lineTo(-11, 370); c.closePath();
+        c.moveTo(-7.5, 322); c.lineTo(-6, 354); c.lineTo(6, 354); c.lineTo(7.5, 322); c.closePath();
+        c.fillStyle = S.grad(0, 370, '#0d1430', '#4c66a0'); c.fill('evenodd');
+        for (let y = 10; y < 314; y += 9) { const hw = 19 - (y / 370) * 8; if (S.r() < 0.6) S.rect(-hw + 2, y, 2 * hw - 4, 1.6, '#ffe6b0', 0.1 + S.r() * 0.25); }
+        S.rect(-11, 366, 22, 2, '#cfe3ff', 0.8); S.beacon(-10, 372); S.beacon(10, 372);
+    }); },
+    jinMao(S: Kit, x: number, h: number) { S.at(x, 0, h / 310, () => {
+        let y = 0, w = 19;
+        for (let i = 0; i < 13; i++) {
+            const th = 42 * Math.pow(0.86, i);
+            S.rect(-w, y, 2 * w, th + 0.5, '#0c1226');
+            if (th > 9) S.wins(-w + 1.5, y + 2, 2 * w - 3, th - 5, { lit: 0.45, cw: 2, ch: 3.4, gx: 2, gy: 2.6, mode: 'grid' });
+            S.rect(-w - 1.2, y + th - 2, 2 * w + 2.4, 2, '#ffd58a', 0.6);
+            y += th; w *= 0.93;
+        }
+        S.poly([-2.2, y, 2.2, y, 0.3, 310, -0.3, 310], '#ffe6b0'); S.beacon(0, 312);
+    }); },
+    onion(S: Kit, x: number, y: number, rad: number, f: Fill, stripe?: string) {
+        const c = S.c, top = y + rad * 2.3;
+        c.beginPath(); c.moveTo(x - rad * 0.7, y);
+        c.bezierCurveTo(x - rad * 1.5, y + rad * 0.9, x - rad * 0.5, y + rad * 1.6, x, top);
+        c.bezierCurveTo(x + rad * 0.5, y + rad * 1.6, x + rad * 1.5, y + rad * 0.9, x + rad * 0.7, y);
+        c.closePath(); c.fillStyle = f; c.fill();
+        if (stripe) {
+            c.save(); c.clip(); c.strokeStyle = stripe; c.lineWidth = rad * 0.22; c.beginPath();
+            for (let i = -3; i <= 3; i++) { c.moveTo(x + i * rad * 0.45 - rad * 0.5, y); c.lineTo(x + i * rad * 0.45 + rad * 0.5, top); }
+            c.stroke(); c.restore();
+        }
+        S.line(x, top, x, top + rad * 0.9, 0.5, '#ffd24a');
+    },
+    stBasil(S: Kit, x: number, s: number) { S.at(x, 0, s, () => {
+        const brick = S.grad(0, 110, '#d06a45', '#5a2418');
+        const towers: [number, number, number, string, string][] = [
+            [-36, 44, 7, '#2f7d4f', '#f4d35e'], [-20, 58, 8, '#2b5fb5', '#ffffff'], [20, 60, 8, '#c0392b', '#f4f4f4'],
+            [36, 46, 7, '#e0902a', '#2f7d4f'], [-8, 38, 5.5, '#d7b84a', '#c0392b'], [8, 36, 5.5, '#3d8f6a', '#f4d35e'],
+        ];
+        S.rect(-46, 0, 92, 24, brick);
+        for (let i = 0; i < 9; i++) S.rect(-41 + i * 10, 6, 3, 9, '#ffcf8a', 0.55);
+        S.rect(-7, 0, 14, 64, brick); S.poly([-9, 64, 0, 118, 9, 64], brick); S.rect(-9, 62, 18, 2.4, '#f4f4f4', 0.8);
+        LM.onion(S, 0, 117, 3.6, '#ffd24a');
+        for (const [tx, th, rad, col, stripe] of towers) {
+            S.rect(tx - rad * 0.8, 0, rad * 1.6, th, brick); S.rect(tx - rad, th - 3, rad * 2, 3, '#f4f4f4', 0.75);
+            LM.onion(S, tx, th, rad, col, stripe);
+        }
+    }); },
+    spasskaya(S: Kit, x: number, h: number) { S.at(x, 0, h / 150, () => {
+        const g = S.grad(0, 150, '#cf5a40', '#5a1f18');
+        S.rect(-13, 0, 26, 62, g); S.rect(-14.5, 62, 29, 4, '#e9e2d0'); S.rect(-10, 66, 20, 26, g);
+        S.circle(0, 79, 6.4, '#ffd24a'); S.circle(0, 79, 5.4, '#141018'); S.line(0, 79, 0, 83.5, 0.7, '#ffd24a'); S.line(0, 79, 3, 77.5, 0.7, '#ffd24a');
+        S.rect(-11.5, 92, 23, 2.6, '#e9e2d0'); S.rect(-7, 94, 14, 13, g); S.poly([-7, 107, 7, 107, 0, 143], '#1f5a45');
+        S.rect(-3, 0, 6, 16, '#1a0c08'); S.dot(0, 146, 1.7, '#ff3b3b', 1); S.launch(0, 108);
+    }); },
+    kremlinWall(S: Kit, x0: number, x1: number) {
+        const g = S.grad(0, 26, '#b8503a', '#4a1a14');
+        S.rect(x0, 0, x1 - x0, 20, g);
+        for (let x = x0; x < x1 - 2; x += 5) S.poly([x, 20, x, 25, x + 1.1, 23.6, x + 2.2, 25, x + 2.2, 20], g);
+        S.lights(x0 + 6, 3, x1 - 6, 3, Math.round((x1 - x0) / 22), '#ffcf8a', 0.7, 0.7);
+    },
+    ivanBell(S: Kit, x: number) { S.at(x, 0, 1, () => {
+        const g = S.grad(0, 120, '#f6f1e6', '#8c8798'), gold = S.grad(40, 140, '#b8860b', '#ffe07a');
+        S.rect(16, 0, 62, 42, g);
+        for (const [dx, y, rad] of [[30, 42, 5], [47, 50, 7], [64, 42, 5], [38, 42, 4], [56, 42, 4]]) { S.rect(dx - rad * 0.7, 42, rad * 1.4, y - 42 + 6, g); LM.onion(S, dx, y + 6, rad, gold); }
+        S.rect(-8, 0, 16, 72, g); S.rect(-6.5, 72, 13, 30, g); S.rect(-5, 102, 10, 16, g);
+        for (const y of [56, 84, 106]) S.rect(-2, y, 4, 8, '#1a1620');
+        LM.onion(S, 0, 118, 6.6, gold);
+    }); },
+    sevenSister(S: Kit, x: number, h: number) { S.at(x, 0, h / 240, () => {
+        const b = '#17131f';
+        S.rect(-62, 0, 124, 48, b); S.rect(-34, 0, 68, 92, b); S.rect(-20, 92, 40, 58, b); S.rect(-12, 150, 24, 36, b); S.rect(-7, 186, 14, 16, b);
+        for (const dx of [-52, 52]) { S.rect(dx - 9, 48, 18, 32, b); S.poly([dx - 5, 80, dx, 100, dx + 5, 80], b); }
+        S.wins(-60, 3, 120, 42, { lit: 0.5, cw: 2.2, ch: 3.6, gx: 2.4, gy: 3, mode: 'grid' }); S.wins(-32, 50, 64, 40, { lit: 0.5, cw: 2.2, ch: 3.6, gx: 2.4, gy: 3, mode: 'grid' });
+        S.wins(-18, 94, 36, 54, { lit: 0.45, cw: 2.2, ch: 3.6, gx: 2.4, gy: 3, mode: 'grid' });
+        S.rect(-12, 150, 24, 36, '#ffcf8a', 0.25); S.poly([-4, 202, 4, 202, 0.4, 238, -0.4, 238], '#ffe6b0'); S.dot(0, 240, 1.4, '#ff3b3b', 1);
+    }); },
+    hagiaSophia(S: Kit, x: number, y: number, s: number) { S.at(x, y, s, () => {
+        const g = S.grad(0, 80, '#f6cfa2', '#8a5a3a');
+        for (const [mx, mh] of [[-80, 104], [-62, 96], [62, 96], [80, 104]]) LM.minaret(S, mx, mh, '#e9d9c0');
+        S.poly([-72, 0, -60, 0, -60, 40, -67, 40], g); S.poly([72, 0, 60, 0, 60, 40, 67, 40], g);
+        S.rect(-60, 0, 120, 34, g);
+        S.dome(-42, 30, 20, 14, g); S.dome(42, 30, 20, 14, g); S.dome(0, 34, 44, 18, g);
+        S.rect(-26, 46, 52, 9, g); for (let i = 0; i < 9; i++) S.rect(-23 + i * 5.6, 48, 2, 4.5, '#2a160c');
+        S.dome(0, 55, 27, 22, g); S.line(0, 77, 0, 85, 0.6, '#ffd24a');
+        for (let i = 0; i < 7; i++) S.rect(-48 + i * 15, 8, 4, 12, '#ffcf8a', 0.5);
+    }); },
+    blueMosque(S: Kit, x: number, y: number, s: number) { S.at(x, y, s, () => {
+        const g = S.grad(0, 90, '#eaf1ff', '#7f8fb5');
+        for (const [mx, mh] of [[-98, 88], [-82, 112], [-66, 112], [66, 112], [82, 112], [98, 88]]) LM.minaret(S, mx, mh, '#dfe7f7');
+        S.rect(-60, 0, 120, 26, g);
+        for (let i = 0; i < 9; i++) S.dome(-52 + i * 13, 26, 6, 5, g);
+        S.dome(-36, 28, 16, 12, g); S.dome(36, 28, 16, 12, g); S.dome(-20, 34, 18, 14, g); S.dome(20, 34, 18, 14, g);
+        S.rect(-22, 42, 44, 8, g); S.dome(0, 50, 24, 24, g); S.line(0, 74, 0, 82, 0.6, '#ffd24a');
+        for (let i = 0; i < 8; i++) S.rect(-50 + i * 14, 6, 3.4, 11, '#9fc2ff', 0.55);
+    }); },
+    galata(S: Kit, x: number, y: number) { S.at(x, y, 1, () => {
+        const g = S.grad(0, 72, '#f0d2a6', '#7d6248');
+        S.rect(-9, 0, 18, 58, g); S.rect(-10.5, 58, 21, 4.5, g); S.lights(-9, 60.5, 9, 60.5, 6, '#ffe6b0', 0.45, 0.9);
+        S.rect(-8, 62.5, 16, 9, g); S.poly([-9.5, 71.5, 0, 101, 9.5, 71.5], '#3a3340'); S.line(0, 101, 0, 108, 0.5, '#ffd24a');
+        for (const wy of [14, 30, 46]) S.rect(-1.4, wy, 2.8, 6, '#2a160c');
+    }); },
+    colosseum(S: Kit, x: number, s: number) { S.at(x, 0, s, () => {
+        const g = S.grad(0, 82, '#f4c58c', '#7a5230'), dark = '#3a1f0c';
+        S.dot(0, 24, 70, '#ffb347', 0.07);
+        S.poly([-112, 0, -112, 78, 30, 78, 46, 54, 112, 54, 112, 0], g);
+        for (let t = 0; t < 3; t++) {
+            const y = 4 + t * 17;
+            for (let ax = -106; ax < 104; ax += 11) { S.rect(ax, y, 6, 8, dark); S.dome(ax + 3, y + 8, 3, 3.4, dark); S.rect(ax + 1.5, y, 3, 7, '#ffb347', 0.5); }
+            S.rect(-112, y + 13.5, 224, 1, 'rgba(0,0,0,0.25)');
+        }
+        for (let ax = -104; ax < 26; ax += 11) S.rect(ax, 62, 3, 4.5, dark);
+    }); },
+    stPeters(S: Kit, x: number, s: number) { S.at(x, 0, s, () => {
+        const c = S.c, g = S.grad(0, 150, '#f6ead0', '#857458'), lead = S.grad(74, 120, '#a9b8cf', '#55657f');
+        S.rect(-75, 0, 150, 42, g); S.rect(-75, 42, 150, 6, g);
+        for (let i = 0; i < 11; i++) S.rect(-70 + i * 13.8, 4, 2.4, 32, 'rgba(0,0,0,0.3)');
+        for (let i = 0; i < 13; i++) S.rect(-72 + i * 12, 48, 1.4, 5, g);
+        S.poly([-22, 42, 0, 52, 22, 42], g); S.rect(-5, 0, 10, 16, '#2a1c10'); S.dot(0, 8, 4, '#ffb347', 0.5);
+        for (const dx of [-48, 48]) { S.rect(dx - 8, 48, 16, 8, g); S.dome(dx, 56, 9, 13, lead); }
+        S.rect(-24, 48, 48, 26, g); for (let i = 0; i < 8; i++) S.rect(-21 + i * 6, 52, 1.6, 20, 'rgba(0,0,0,0.3)');
+        S.dome(0, 74, 25, 44, lead);
+        c.strokeStyle = 'rgba(255,255,255,0.28)'; c.lineWidth = 0.5; c.beginPath();
+        for (let i = -3; i <= 3; i++) { c.moveTo(i * 7.4, 74); c.quadraticCurveTo(i * 5.4, 104, 0, 118); }
+        c.stroke();
+        S.rect(-4, 116, 8, 14, g); S.dome(0, 130, 4, 5, lead); S.line(0, 135, 0, 144, 0.6, '#ffd24a'); S.line(-2, 141, 2, 141, 0.6, '#ffd24a');
+    }); },
+    vittoriano(S: Kit, x: number) { S.at(x, 0, 1, () => {
+        const g = S.grad(0, 70, '#ffffff', '#9a9aa8'), bronze = '#3f5a4a';
+        S.rect(-92, 0, 184, 26, g); S.rect(-72, 26, 144, 26, g); S.rect(-76, 52, 152, 5, g);
+        for (let i = 0; i < 16; i++) S.rect(-68 + i * 9, 28, 1.7, 22, 'rgba(0,0,0,0.32)');
+        for (const dx of [-82, 82]) {
+            S.rect(dx - 10, 26, 20, 36, g); S.poly([dx - 11, 62, dx, 68, dx + 11, 62], g);
+            S.poly([dx - 7, 68, dx - 7, 72, dx - 4, 75, dx - 2, 72, dx + 1, 76, dx + 3, 72, dx + 6, 75, dx + 7, 72, dx + 7, 68], bronze);
+            S.poly([dx - 1, 72, dx - 6, 84, dx, 78, dx + 6, 84, dx + 1, 72], bronze);
+        }
+        S.rect(-5, 26, 10, 9, g); S.poly([-4, 35, -4, 39, -1, 42, 1, 39, 4, 41, 4, 35], bronze);
+        S.poly([-30, 0, 30, 0, 22, 14, -22, 14], 'rgba(0,0,0,0.14)'); S.lights(-88, 3, 88, 3, 16, '#fff6dc', 0.5, 0.8);
+    }); },
+    castelSantAngelo(S: Kit, x: number) { S.at(x, 0, 1, () => {
+        const g = S.grad(0, 60, '#edc194', '#7a5236'), bronze = '#3f5a4a';
+        S.rect(-54, 0, 108, 15, g); for (const dx of [-54, 46]) S.rect(dx, 0, 8, 20, g);
+        S.rect(-36, 15, 72, 26, g); for (let i = 0; i < 14; i++) S.rect(-35 + i * 5.2, 41, 2.8, 3, g);
+        S.rect(-16, 41, 32, 15, g); S.wins(-13, 44, 26, 9, { lit: 0.7, cw: 2.4, ch: 4, gx: 4, gy: 5, mode: 'grid' });
+        S.poly([-1, 56, 1, 56, 0.8, 66, -0.8, 66], bronze); S.poly([-0.8, 63, -6, 70, -0.8, 66], bronze); S.poly([0.8, 63, 6, 70, 0.8, 66], bronze);
+        S.dot(0, 28, 26, '#ffb347', 0.08);
+    }); },
+    pine(S: Kit, x: number, h: number) {
+        const c = S.c, col = '#05090a';
+        S.line(x, 0, x + h * 0.04, h * 0.86, Math.max(1, h * 0.04), col);
+        c.fillStyle = col;
+        c.beginPath(); c.ellipse(x + h * 0.04, h * 0.9, h * 0.4, h * 0.14, 0, 0, TAU); c.fill();
+        c.beginPath(); c.ellipse(x - h * 0.08, h * 0.98, h * 0.24, h * 0.1, 0, 0, TAU); c.fill();
+    },
+    hollywoodSign(S: Kit, x: number, y: number) { S.at(x, y, 1, () => {
+        const c = S.c;
+        c.save(); c.scale(1, -1); // Text steht sonst kopf, weil die y-Achse nach oben zeigt
+        c.font = '700 11px "Inter Variable", Arial, sans-serif'; c.textAlign = 'center'; c.fillStyle = 'rgba(245,245,245,0.92)';
+        c.fillText('H O L L Y W O O D', 0, 0);
+        c.restore();
+    }); },
+    griffith(S: Kit, x: number, y: number) { S.at(x, y, 1, () => {
+        const g = S.grad(0, 26, '#ffffff', '#a8a8b8'), dome = '#4a5a58';
+        S.dot(0, 8, 24, '#ffffff', 0.07);
+        S.rect(-38, 0, 76, 14, g); for (let i = 0; i < 9; i++) S.rect(-34 + i * 8.4, 2, 1.4, 10, 'rgba(0,0,0,0.3)');
+        S.rect(-8, 14, 16, 4, g); S.dome(0, 18, 10, 11, dome); S.dome(-29, 14, 6.5, 7.5, dome); S.dome(29, 14, 6.5, 7.5, dome);
+    }); },
+    cityHallLA(S: Kit, x: number, h: number) { S.at(x, 0, h / 140, () => {
+        const g = S.grad(0, 140, '#f8f6ee', '#8f8fa0');
+        S.rect(-40, 0, 80, 34, g); S.wins(-37, 4, 74, 26, { lit: 0.5, cw: 2.4, ch: 4, gx: 3.6, gy: 4, mode: 'grid' });
+        S.rect(-12, 0, 24, 96, g); S.wins(-10, 36, 20, 56, { lit: 0.4, cw: 2, ch: 4, gx: 2.6, gy: 3.6, mode: 'grid' });
+        for (let i = 0; i < 5; i++) S.rect(-12 + i * 2.2, 96 + i * 6, 24 - i * 4.4, 6.4, g);
+        S.rect(-1.4, 126, 2.8, 8, g); S.beacon(0, 136, '#ffffff'); S.launch(0, 127);
+    }); },
+    usBank(S: Kit, x: number, h: number) { S.at(x, 0, h / 310, () => {
+        const b = '#0b0f20';
+        S.rect(-18, 0, 36, 250, b); S.rect(-15, 250, 30, 30, b); S.rect(-12, 280, 24, 16, b); S.rect(6, 0, 12, 250, '#000', 0.3);
+        S.wins(-16.5, 3, 33, 244, { lit: 0.42, cw: 2, ch: 4, gx: 2.2, gy: 3.2, mode: 'grid' });
+        S.dot(0, 300, 10, '#eaf2ff', 0.25); S.rect(-12, 296, 24, 8, '#eaf2ff', 0.85); S.dome(0, 304, 12, 4, b);
+        S.beacon(0, 310); S.launch(0, 297);
+    }); },
+    wilshire(S: Kit, x: number, h: number) { S.at(x, 0, h / 335, () => {
+        const b = '#0b0f20';
+        S.poly([-18, 0, 18, 0, 18, 262, -18, 250], b); S.rect(6, 0, 12, 258, '#000', 0.3);
+        S.wins(-16.5, 3, 33, 242, { lit: 0.45, cw: 2, ch: 4, gx: 2.2, gy: 3.2, mode: 'rows' });
+        S.poly([-18, 250, 18, 262, 12, 294, -18, 272], S.grad(250, 294, '#1d4ed8', '#93c5fd'), 0.85);
+        S.poly([8, 290, 12, 294, 10.4, 335, 9.8, 335], '#dbeafe'); S.rect(-18.4, 0, 1, 268, '#60a5fa', 0.7);
+        S.beacon(10, 337); S.launch(10, 296);
+    }); },
 };
 
-/* ---------- Die 24 Städte ---------- */
+/* ---------- Die Städte ---------- */
 const DEFS: Record<string, CityDef> = {
     kiritimati: { sky: ['#01030d', '#06153a', '#0d3552'], glow: '#2aa7a0', glowA: 0.3, haze: '#123047', water: true, tall: 120, stars: 2.6, milky: true,
         build(S) {
@@ -1192,6 +1409,70 @@ const DEFS: Record<string, CityDef> = {
             for (let i = 0; i < 26; i++) S.palm(S.rr(S.L, S.R), 1, S.rr(22, 44), S.rr(-12, 12));
         },
         fg(S) { LM.boat(S, 980, -18, 1.1); for (const x of [540, 700, 860]) { S.rect(x - 9, -15, 18, 2, '#03050a'); S.launch(x, -13); } } },
+
+    shanghai: { sky: ['#03030e', '#0f1140', '#33205c'], glow: '#ff7ab8', haze: '#28245c', water: true, tall: 450,
+        build(S) {
+            S.city(S.L, S.R, { h: [30, 100], w: [14, 30], d: 0 });
+            S.city(S.L, S.R, { h: [60, 210], w: [20, 36], d: 1, lit: 0.5, env: (_t, x) => 0.45 + 0.55 * G(x, 900, 260) - 0.3 * G(x, 610, 70) });
+            LM.jinMao(S, 800, 312); LM.swfc(S, 890, 372); LM.shanghaiTower(S, 990, 442);
+            LM.orientalPearl(S, 610, 332);
+        },
+        fg(S) { LM.boat(S, 760, -18, 1.2); LM.boat(S, 1080, -32, 1.5); for (const x of [520, 700, 880]) S.launch(x, -12); } },
+
+    moscow: { sky: ['#02030c', '#0c1136', '#2a2452'], glow: '#ffb27a', haze: '#252a56', water: true, tall: 340, stars: 1.2,
+        build(S) {
+            S.city(S.L, S.R, { h: [20, 70], w: [16, 30], d: 0 });
+            S.city(S.L, 420, { h: [120, 330], w: [20, 34], d: 1, top: 3, env: (_t, x) => 0.4 + 0.6 * G(x, 300, 90) });
+            S.city(1010, S.R, { h: [30, 70], w: [20, 38], d: 1, top: 0 });
+            LM.sevenSister(S, 1190, 245);
+            LM.ivanBell(S, 540);
+            LM.kremlinWall(S, 430, 1010);
+            LM.spasskaya(S, 760, 185);
+            LM.stBasil(S, 905, 1.6);
+        },
+        fg(S) { LM.boat(S, 700, -20, 1.2); for (const x of [560, 820, 980]) S.launch(x, -12); } },
+
+    istanbul: { sky: ['#03030d', '#101238', '#3a2550'], glow: '#ffa862', haze: '#2a2550', water: true, tall: 220, stars: 1.3,
+        build(S) {
+            S.ridge(S.L, S.R, { base: 20, amp: 50, f: 0.004, seed: 31 });
+            S.hill([[S.L, 8], [330, 22], [520, 40], [760, 46], [1000, 36], [1180, 16], [S.R, 6]], S.COL[1]);
+            for (let i = 0; i < 170; i++) { const x = S.rr(S.L, S.R); S.dot(x, S.rr(3, 8 + 34 * G(x, 760, 330)), 0.5, S.pick(WARM), 0.55); }
+            LM.galata(S, 390, 24);
+            LM.hagiaSophia(S, 640, 38, 1.45);
+            LM.blueMosque(S, 960, 34, 1.3);
+            S.houses(S.L, S.R, { h: [10, 22], lit: 0.6 });
+            S.susp(1130, S.R + 80, { t: [1210, 1420], th: 118, deck: 34, col: '#141a30', cable: '#c084fc', lc: '#f0abfc', tower: x => S.rect(x - 2.2, 0, 4.4, 118, '#8f97b5') });
+        },
+        fg(S) { LM.boat(S, 620, -18, 1.3); LM.boat(S, 930, -32, 1.6, true); for (const x of [540, 780, 1020]) S.launch(x, -12); } },
+
+    rome: { sky: ['#03030c', '#111034', '#3a2444'], glow: '#ffae66', haze: '#2a2348', water: true, tall: 220, stars: 1.4,
+        build(S) {
+            S.ridge(S.L, S.R, { base: 12, amp: 30, f: 0.006, seed: 41 });
+            S.city(S.L, S.R, { h: [18, 40], w: [18, 36], d: 0 });
+            S.city(S.L, S.R, { h: [22, 40], w: [20, 40], d: 1, top: 0, lit: 0.5 });
+            LM.stPeters(S, 440, 1.45);
+            LM.castelSantAngelo(S, 640);
+            LM.vittoriano(S, 1130);
+            LM.colosseum(S, 860, 1.35);
+            for (let i = 0; i < 9; i++) LM.pine(S, S.rr(S.L, S.R), S.rr(34, 58));
+        },
+        fg(S) { LM.boat(S, 700, -20, 1.2); for (const x of [560, 800, 1040]) S.launch(x, -12); } },
+
+    losangeles: { sky: ['#03030d', '#151238', '#472650'], glow: '#ff8f6b', glowA: 0.48, haze: '#2c2450', water: false, tall: 345, stars: 0.7, lights: 2,
+        build(S) {
+            S.ridge(S.L, S.R, { base: 70, amp: 80, f: 0.0035, seed: 51 });
+            S.hill([[S.L, 60], [360, 96], [470, 128], [560, 132], [660, 110], [780, 70], [900, 40], [S.R, 30]], S.COL[0]);
+            LM.hollywoodSign(S, 570, 104);
+            for (let i = 0; i < 110; i++) { const x = S.rr(S.L, 900); S.dot(x, S.rr(6, 20 + 60 * G(x, 540, 200)), 0.5, S.pick(WARM), 0.5); }
+            LM.griffith(S, 430, 100);
+            S.city(S.L, S.R, { h: [14, 40], w: [16, 34], d: 0 });
+            S.city(900, 1300, { h: [70, 220], w: [22, 38], d: 1, env: (_t, x) => 0.45 + 0.55 * G(x, 1090, 140) });
+            LM.cityHallLA(S, 840, 142);
+            LM.usBank(S, 1040, 312); LM.wilshire(S, 1135, 338);
+            S.beam(640, 16, { len: 620, col: '#ffffff', w: 0.018, ang: PI / 2, sweep: 0.6, sp: 1.1, a: 0.26 });
+            S.beam(700, 16, { len: 620, col: '#ffffff', w: 0.018, ang: PI / 2, sweep: 0.6, sp: 0.8, a: 0.26 });
+            for (let i = 0; i < 16; i++) S.palm(S.rr(S.L, S.R), 0, S.rr(44, 78), S.rr(-5, 5));
+        } },
 
     _default: { water: true, tall: 260,
         build(S) { S.city(S.L, S.R, { h: [20, 70], w: [14, 30], d: 0 }); S.city(S.L, S.R, { h: [50, 220], w: [20, 38], d: 1, env: (_t, x) => 0.45 + 0.55 * G(x, 800, 260) }); } }

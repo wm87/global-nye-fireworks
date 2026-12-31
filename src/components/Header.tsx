@@ -1,3 +1,5 @@
+import { CITIES } from '../data/cities';
+
 interface HeaderProps {
   targetYear: number;
   now: Date;
@@ -18,7 +20,7 @@ export function Header({ targetYear, now, soundOn, onToggleSound }: HeaderProps)
               <span className="gold-text">GLOBAL NYE</span> <span className="text-slate-100">FIREWORKS</span>
             </h1>
             <p className="mt-0.5 text-[11px] text-slate-400 sm:text-xs">
-              24 Metropolen • Live-Zeitzonen • <span className="font-semibold text-amber-300">{targetYear}</span>
+              {CITIES.length} Metropolen • Live-Zeitzonen • <span className="font-semibold text-amber-300">{targetYear}</span>
             </p>
           </div>
         </div>
